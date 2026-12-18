@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="redpig315 的个人主页：AI 热点、项目、茶歇与关于">
-  <title>redpig315 · 与龙猫一起的编程生活</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>">
+  <meta name="description" content="redpig315 的个人主页：AI 热点、项目、茶歇、年终总结与关于。龙猫 × 罗小黑双IP主题。">
+  <title>redpig315 · 森林里的大猫与黑猫</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🐈‍⬛</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,12 +18,13 @@
 
   <header class="site-header">
     <nav class="nav-shell" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="返回顶部">🍃 redpig315<span>.</span></a>
+      <a class="brand" href="#top" aria-label="返回顶部">🐈‍⬛ redpig315<span>.</span></a>
       <div class="nav-links">
         <a href="#top">首页</a>
         <a href="#news">AI热点</a>
         <a href="#projects">项目</a>
         <a href="#tea">茶歇</a>
+        <a href="#review">年终总结</a>
         <a href="#about">关于</a>
       </div>
       <a class="github-link" href="https://github.com/redpig315" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -31,25 +32,42 @@
   </header>
 
   <main id="top">
-    <!-- 首页 Hero -->
+    <!-- 首页 Hero：龙猫 × 罗小黑 双主视觉 -->
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> 你好，我是 redpig315 🌱</p>
         <h1>好好生活，<br><em>热爱 coding。</em></h1>
-        <p class="intro">对编程充满兴趣，希望用代码改变世界。目前正在学习大模型和agent，期待用AI改变生活，造福世界。愿像龙猫一样，安静地守护自己热爱的森林。</p>
+        <p class="intro">对编程充满兴趣，希望用代码改变世界。目前正在学习大模型和 Agent，期待用 AI 改变生活、造福世界；如今也在做本地小模型与离线智能体——像龙猫一样守护热爱，也像小黑一样坚定地找自己的方向。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#projects">看看我的项目 <span>🌰</span></a>
-          <a class="button button-secondary" href="#tea">去茶歇坐坐 🍵</a>
+          <a class="button button-secondary" href="#review">我的 2026 年终总结 📖</a>
+        </div>
+        <div class="hero-duo">
+          <span class="duo-tag duo-totoro">🐻‍❄️ 龙猫 · 温柔守护</span>
+          <span class="duo-plus">×</span>
+          <span class="duo-tag duo-hei">🐈‍⬛ 罗小黑 · 坚定前行</span>
         </div>
       </div>
-      <div class="hero-card" aria-label="龙猫主视觉">
-        <img class="portrait" src="https://www.ghibli.jp/gallery/totoro030.jpg"
-             alt="龙猫躺在森林草地上睡觉（吉卜力官方剧照）"
-             onerror="this.onerror=null;this.classList.add('portrait-fallback');">
-        <div class="status"><i></i> 正在和龙猫等车</div>
-        <div class="hero-card-caption">
-          <span>森林的邻居 · TOTORO</span>
-          <p>只有心里怀着纯真的人，才能看见龙猫。</p>
+      <div class="hero-gallery" aria-label="龙猫与罗小黑主视觉">
+        <div class="hero-card hero-card-totoro">
+          <img class="portrait" src="https://www.ghibli.jp/gallery/totoro030.jpg"
+               alt="龙猫躺在森林草地上睡觉（吉卜力官方剧照）"
+               onerror="this.onerror=null;this.classList.add('portrait-fallback');">
+          <div class="status"><i></i> 龙猫在等车</div>
+          <div class="hero-card-caption">
+            <span>森林的邻居 · TOTORO</span>
+            <p>只有心里怀着纯真的人，才能看见龙猫。</p>
+          </div>
+        </div>
+        <div class="hero-card hero-card-hei">
+          <img class="portrait" src="assets/luoxiaohei-forest.jpg"
+               alt="罗小黑与伙伴们在森林里（罗小黑战记官方图）"
+               onerror="this.src='https://luoxiaohei-movie.com/1st/assets/img/top/img_tv.jpg';">
+          <div class="status status-hei"><i></i> 小黑在修行</div>
+          <div class="hero-card-caption">
+            <span>妖精事务所 · 罗小黑</span>
+            <p>人和妖精只要互相理解，就能和平相处。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -78,20 +96,25 @@
       <div class="project-grid" id="project-grid" aria-live="polite"></div>
     </section>
 
-    <!-- 茶歇 -->
+    <!-- 茶歇：治愈语录 / AI随笔 -->
     <section class="section tea-section" id="tea">
       <div class="section-heading">
         <div>
           <p class="section-kicker">TEA BREAK</p>
           <h2>🍵 茶歇时光</h2>
         </div>
-        <button class="text-link refresh-quote" id="quote-btn" type="button">换一句 →</button>
+        <div class="tea-tabs">
+          <button class="tea-tab active" data-view="quotes" type="button">✨ 治愈台词</button>
+          <button class="tea-tab" data-view="essay" type="button">💭 AI与打工人</button>
+        </div>
       </div>
-      <div class="tea-layout">
+
+      <div id="tea-quotes" class="tea-layout">
         <div class="quote-card" id="quote-card">
           <span class="quote-mark">“</span>
           <p class="quote-text" id="quote-text"></p>
           <p class="quote-from" id="quote-from"></p>
+          <button class="text-link refresh-quote" id="quote-btn" type="button">换一句 →</button>
         </div>
         <aside class="tea-note">
           <span class="note-label">TEA TIME</span>
@@ -100,42 +123,58 @@
           <ul class="tea-tips">
             <li>🌰 橡树子：今天也要努力发芽</li>
             <li>🚌 猫巴士：灵感总会准时出现</li>
-            <li>🍃 龙猫：守护你心中的那片森林</li>
+            <li>🐈‍⬛ 小黑：守护你心中的那片森林</li>
           </ul>
         </aside>
       </div>
+
+      <div id="tea-essay" class="essay-card hidden">
+        <div class="essay-deco" aria-hidden="true">🐈‍⬛</div>
+        <div class="essay-body" id="essay-body"></div>
+      </div>
+    </section>
+
+    <!-- 年终总结 -->
+    <section class="section review-section" id="review">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">YEAR IN REVIEW</p>
+          <h2>📖 我的 2026 年终总结</h2>
+        </div>
+      </div>
+      <div class="review-card" id="year-review"></div>
     </section>
 
     <!-- 关于 -->
     <section class="about" id="about">
       <p class="section-kicker">ABOUT ME</p>
-      <h2>保持好奇，<br>像龙猫一样温柔地<em>改变世界。</em></h2>
+      <h2>保持好奇，<br>像龙猫一样温柔，<br>像小黑一样<em>坚定。</em></h2>
       <div class="about-cols">
         <div>
           <h4>👋 你好呀</h4>
-          <p>我是 redpig315，一名热爱编程的开发者。相信技术的意义在于创造，也相信生活值得慢慢品味。</p>
+          <p>我是 redpig315，一名银行金融业务的开发者，热爱编程，也在做本地小模型与离线智能体。相信技术的意义在于创造。</p>
         </div>
         <div>
           <h4>👀 兴趣方向</h4>
-          <p>编程、Open API 学习、银行相关项目合作，以及一切能让世界更温柔一点的东西。</p>
+          <p>本地 AI Agent、个人知识库、开放 API，以及银行相关项目。工作之外喜欢羽毛球和跑步，也爱龙猫与罗小黑。</p>
         </div>
         <div>
           <h4>📫 找到我</h4>
-          <p>欢迎通过 <a href="https://github.com/redpig315" target="_blank" rel="noreferrer">GitHub</a> 与我交流，一起种下属于我们的橡树子。</p>
+          <p>欢迎通过 <a href="https://github.com/redpig315" target="_blank" rel="noreferrer">GitHub</a> 与我交流，一起森林里种下属于我们的橡树子。</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 页脚：山丘 + 龙猫剪影装饰 -->
+  <!-- 页脚：山丘 + 双猫剪影装饰 -->
   <footer class="site-footer">
     <svg class="footer-hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 160 L0 90 Q180 30 360 75 Q520 110 720 70 Q930 25 1120 80 Q1290 125 1440 70 L1440 160 Z" fill="rgba(63,125,85,.55)"/>
-      <path d="M0 160 L0 120 Q240 70 480 110 Q760 150 1000 105 Q1240 62 1440 115 L1440 160 Z" fill="rgba(43,74,55,.75)"/>
+      <path d="M0 160 L0 90 Q180 30 360 75 Q520 110 720 70 Q930 25 1120 80 Q1290 125 1440 70 L1440 160 Z" fill="rgba(37,92,64,.55)"/>
+      <path d="M0 160 L0 120 Q240 70 480 110 Q760 150 1000 105 Q1240 62 1440 115 L1440 160 Z" fill="rgba(27,45,34,.8)"/>
     </svg>
     <div class="footer-inner">
-      <a class="brand" href="#top">🍃 redpig315<span>.</span></a>
-      <p>© 2026 · 与龙猫一起，好好生活，热爱 coding。</p>
+      <a class="brand" href="#top">🐈‍⬛ redpig315<span>.</span></a>
+      <p>© 2026 · 龙猫与小黑陪你，好好生活，热爱 coding。</p>
       <a href="https://github.com/redpig315" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </footer>
