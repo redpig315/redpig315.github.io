@@ -347,6 +347,118 @@ main,
   line-height: 1.55;
 }
 
+/* ---------- 刷新联动随机箴言（Solidot「来自XXX」彩蛋风） ---------- */
+.quote-strip {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto 12px;
+  padding: 20px 28px 14px;
+  border: 1.5px solid rgba(127, 201, 138, 0.45);
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgba(30, 59, 44, 0.94), rgba(28, 43, 36, 0.98));
+  color: #f0f7ee;
+  box-shadow: 0 16px 34px rgba(30, 59, 44, 0.2);
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.quote-strip.switching .quote-strip-body {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.quote-strip-body {
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.quote-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.quote-strip-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hei-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.quote-strip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hei-green);
+  box-shadow: 0 0 0 4px rgba(127, 201, 138, 0.18);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.quote-strip-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.quote-strip-text {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.quote-strip-from {
+  margin: 6px 0 0;
+  color: #a8c9ad;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quote-strip-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.solidot-from {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(127, 201, 138, 0.14);
+  color: #c8e6c9;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.quote-strip-btn {
+  border: 1px solid rgba(127, 201, 138, 0.5);
+  background: transparent;
+  color: #eaf6ec;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .2s ease, color .2s ease;
+}
+
+.quote-strip-btn:hover {
+  background: var(--hei-green);
+  color: var(--hei-black);
+}
+
+.quote-strip-hint {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #8fb298;
+  font-size: 11px;
+  text-align: center;
+}
+
 /* ---------- 通用 Section ---------- */
 .section {
   padding: 84px 0;
@@ -939,7 +1051,21 @@ main,
 
 @media (max-width: 860px) {
   .nav-shell,
-  main { width: min(100% - 32px, 1160px); }
+  main,
+  .quote-strip { width: min(100% - 32px, 1160px); }
+
+  .quote-strip-inner {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .quote-strip-body { flex-basis: 100%; order: 3; }
+
+  .quote-strip-side {
+    flex-direction: row;
+    align-items: center;
+    margin-left: auto;
+  }
 
   .hero {
     grid-template-columns: 1fr;

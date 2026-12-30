@@ -6,7 +6,8 @@
 
 | 栏目 | 说明 |
 | --- | --- |
-| 首页 | 个人简介 + 龙猫、罗小黑双主视觉 |
+| 首页 | 个人简介 + 龙猫、罗小黑双主视觉 + 刷新联动随机箴言 |
+| 随机箴言 | 每次刷新自动换一句名言（如「不要恐慌 ——《银河系漫游指南》」），灵感来自 Solidot 新闻时间下方的 `<b>来自XXX</b>` 彩蛋；词库在 `script.js` 的 `refresherQuotes` 与 `solidotFroms` 中维护 |
 | AI热点 | 通过 rss2json 实时抓取量子位 / Solidot / 少数派的 RSS，失败时展示兜底资讯入口 |
 | 项目 | GitHub 仓库卡片，数据在 `script.js` 的 `repositories` 数组中维护（已同步最新仓库，新增 sparrowork、PKH） |
 | 茶歇 | 双视图：`治愈台词`（吉卜力 + 罗小黑台词，可换一句）/ `AI与打工人`（随笔漫谈） |
@@ -32,6 +33,10 @@ python3 -m http.server 8080
 
 - `script.js` 的 `quotes` 数组：治愈台词。
 - `script.js` 的 `aiEssay` 对象：「AI与打工人」随笔（标题、导语、观点卡片、结尾）。
+
+### 随机箴言与 Solidot 彩蛋
+
+编辑 `script.js` 的 `refresherQuotes`（名言与出处）和 `solidotFroms`（Solidot 风格的「来自 XXX」彩蛋）。每次刷新页面会自动换一条，且保证与上一次不同；点击「↻ 换一句」也可手动切换。
 
 ### 年终总结
 

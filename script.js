@@ -266,6 +266,93 @@ if (reviewRoot) {
 }
 
 /* ============================================================
+ * 刷新联动的随机箴言
+ * 灵感来源：Solidot 首页每条新闻时间下方的 <b>来自XXX</b> 彩蛋
+ * （服务端从科幻/影视书名库中随机取一个，随新闻展示）
+ * 这里做成每次刷新页面自动换一句，并可手动「换一句」。
+ * ============================================================ */
+const refresherQuotes = [
+  { text: "不要恐慌", from: "《银河系漫游指南》" },
+  { text: "生命、宇宙以及一切的终极答案是 42", from: "《银河系漫游指南》" },
+  { text: "带上毛巾", from: "《银河系漫游指南》" },
+  { text: "地球：基本无害", from: "《银河系漫游指南》" },
+  { text: "可以丧，但不要恐慌", from: "《银河系漫游指南》" },
+  { text: "在封面上用大而友善的字体写着「不要恐慌」", from: "《银河系漫游指南》" },
+  { text: "生活坏到一定程度就会好起来，因为它无法更坏", from: "《龙猫》" },
+  { text: "只有心里怀着纯真的人，才能看见龙猫", from: "《龙猫》" },
+  { text: "人和妖精只要互相理解，就能和平相处", from: "《罗小黑战记》" },
+  { text: "我想有个家，一个不需要多大的地方", from: "《罗小黑战记》" },
+  { text: "不管前方的路有多苦，只要走的方向正确，就比站在原地更接近幸福", from: "《千与千寻》" },
+  { text: "起风了，唯有努力生存", from: "《起风了》" },
+  { text: "根要扎在土壤里，和风一起生存，和种子一起过冬", from: "《天空之城》" },
+  { text: "不要对外表过分在意，最重要是心灵", from: "《魔女宅急便》" },
+  { text: "最辽阔的不是天空，而是人的心", from: "《哈尔的移动城堡》" },
+  { text: "对不起，我不能让你这么做", from: "《2001太空漫游》HAL 9000" },
+  { text: "宇宙很大，生活更大", from: "《三体》" },
+  { text: "弱小和无知不是生存的障碍，傲慢才是", from: "《三体》" },
+  { text: "给岁月以文明，而不是给文明以岁月", from: "《三体》" },
+  { text: "我们都是星尘", from: "卡尔·萨根" },
+  { text: "在宇宙中，没有人能听见你恐慌", from: "《银河系漫游指南》梗" },
+  { text: "程序要么能跑，要么不能跑，没有「差不多」", from: "编程日常" }
+];
+
+/* Solidot 首页真实出现的「来自 XXX」彩蛋词库 */
+const solidotFroms = [
+  "来自2001太空漫游", "来自2010太空漫游", "来自火星超人", "来自安德的首秀",
+  "来自图夫航行记", "来自繁星若尘", "来自绿里", "来自计算群星",
+  "来自帽子里的天空", "来自夜袭动物园", "来自猿朋豹友", "来自开普勒62号6：秘密",
+  "来自忽然七日", "来自暗影徘徊", "来自巨龙之夜", "来自薄红天女",
+  "来自向世界倾诉爱", "来自环游黑海历险记", "来自失忆者"
+];
+
+function pickDifferentIndex(length, prev) {
+  if (length <= 1) return 0;
+  let next = Math.floor(Math.random() * length);
+  while (next === prev) next = Math.floor(Math.random() * length);
+  return next;
+}
+
+const refresherText = document.querySelector("#refresher-quote");
+const refresherFrom = document.querySelector("#refresher-from");
+const solidotFromEl = document.querySelector("#solidot-from");
+const refresherBtn = document.querySelector("#refresher-btn");
+
+let lastQuoteIndex = -1;
+try {
+  const saved = sessionStorage.getItem("redpig_refresher_idx");
+  if (saved !== null && !isNaN(Number(saved))) lastQuoteIndex = Number(saved);
+} catch (e) { /* 隐私模式下忽略 storage 异常 */ }
+
+function showRefresher(forceNew) {
+  const idx = forceNew
+    ? pickDifferentIndex(refresherQuotes.length, lastQuoteIndex)
+    : (lastQuoteIndex >= 0 && lastQuoteIndex < refresherQuotes.length
+        ? lastQuoteIndex
+        : pickDifferentIndex(refresherQuotes.length, -1));
+  lastQuoteIndex = idx;
+  const item = refresherQuotes[idx];
+  const from = solidotFroms[Math.floor(Math.random() * solidotFroms.length)];
+  if (refresherText) refresherText.textContent = `「${item.text}」`;
+  if (refresherFrom) refresherFrom.textContent = `来自${item.from}`;
+  if (solidotFromEl) solidotFromEl.textContent = from;
+  try { sessionStorage.setItem("redpig_refresher_idx", String(idx)); } catch (e) {}
+}
+
+/* 每次刷新页面都换一条（与上一次不同） */
+showRefresher(true);
+
+if (refresherBtn) {
+  refresherBtn.addEventListener("click", () => {
+    const card = refresherBtn.closest(".quote-strip");
+    if (card) card.classList.add("switching");
+    setTimeout(() => {
+      showRefresher(true);
+      if (card) card.classList.remove("switching");
+    }, 180);
+  });
+}
+
+/* ============================================================
  * 导航栏滚动状态
  * ============================================================ */
 const header = document.querySelector(".site-header");
