@@ -65,6 +65,7 @@ const FEEDS = [
 | --- | --- | --- |
 | 龙猫 `totoro030.jpg` | 吉卜力官网 ghibli.jp | 官方公开剧照，官网允许合理使用 |
 | 罗小黑 `assets/luoxiaohei-forest.jpg`、`luoxiaohei-poster.jpg` | 罗小黑战记官网 luoxiaohei-movie.com | 官方宣传图，版权归 MTJJ / 寒木春华所有 |
+| 柴犬 `assets/shiba-small.png` | AI 生成插画 | 用于「WorkBuddy 记忆」来信页面，透明背景 |
 
 > 罗小黑为国产 IP，版权较严格。若用于公开站点，建议上线前确认授权，或替换为你自己拍摄/绘制的图片（把图片放进 `assets/` 并修改 `index.html` 中 `.hero-card-hei img` 的 `src`）。
 

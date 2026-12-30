@@ -56,6 +56,8 @@
   #openBtn:hover,#openBtn:active{background:rgba(245,198,122,.22);box-shadow:0 0 30px rgba(245,198,122,.35);}
   .shiba-wrap{margin-top:30px;animation:breath 3.2s ease-in-out infinite;}
   @keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .shiba-img{display:block;width:150px;height:auto;filter:drop-shadow(0 0 18px rgba(245,198,122,.2));}
+  .shiba-scene .shiba-img{width:112px;}
   .hint-scroll{
     position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
     color:rgba(245,198,122,.7);font-size:12px;letter-spacing:.3em;z-index:10;
@@ -202,35 +204,7 @@
   <div class="sub">—— 有一只柴犬替我守着它</div>
   <button id="openBtn">拆 信</button>
   <div class="shiba-wrap">
-    <svg width="130" height="110" viewBox="0 0 130 110">
-      <!-- 尾巴 -->
-      <g class="tail">
-        <path d="M96 62 Q114 52 110 36 Q108 28 100 32 Q108 44 96 54 Z" fill="#e8a25a"/>
-        <path d="M104 36 Q106 32 100 32 Q104 34 104 36 Z" fill="#fff4dd"/>
-      </g>
-      <!-- 身体 -->
-      <ellipse cx="70" cy="72" rx="34" ry="24" fill="#e8a25a"/>
-      <!-- 肚皮 -->
-      <ellipse cx="62" cy="80" rx="20" ry="14" fill="#fff4dd"/>
-      <!-- 后腿 -->
-      <ellipse cx="88" cy="90" rx="10" ry="6" fill="#d98f47"/>
-      <ellipse cx="52" cy="92" rx="8" ry="5" fill="#d98f47"/>
-      <!-- 头 -->
-      <circle cx="46" cy="46" r="24" fill="#e8a25a"/>
-      <!-- 耳朵 -->
-      <path d="M28 30 L24 10 L42 22 Z" fill="#e8a25a"/>
-      <path d="M64 30 L68 10 L50 22 Z" fill="#e8a25a"/>
-      <path d="M29 27 L26 14 L38 23 Z" fill="#fff4dd"/>
-      <path d="M63 27 L66 14 L54 23 Z" fill="#fff4dd"/>
-      <!-- 脸 -->
-      <ellipse cx="46" cy="54" rx="13" ry="11" fill="#fff4dd"/>
-      <circle cx="38" cy="42" r="2.6" fill="#3a2a1a"/>
-      <circle cx="54" cy="42" r="2.6" fill="#3a2a1a"/>
-      <path d="M35 45 Q38 48 41 45" stroke="#3a2a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <path d="M51 45 Q54 48 57 45" stroke="#3a2a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <ellipse cx="46" cy="50" rx="3.4" ry="2.6" fill="#3a2a1a"/>
-      <path d="M46 53 L46 57 M42 59 Q46 62 50 59" stroke="#3a2a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    </svg>
+    <img class="shiba-img" src="assets/shiba-small.png" alt="守着这封信的小柴犬">
   </div>
 </div>
 
@@ -262,21 +236,7 @@
     <p>很多人到了某个年纪，就把这种"没用的事"都丢了，然后管这叫成熟。你没有丢。</p>
     <div class="pull">有能力把日子过得有趣，是一种稀缺的天赋。<br>它是生活对你的偏爱，也是你对生活的还礼。</div>
     <div class="shiba-scene">
-      <svg width="96" height="82" viewBox="0 0 130 110">
-        <g class="tail">
-          <path d="M96 62 Q114 52 110 36 Q108 28 100 32 Q108 44 96 54 Z" fill="#e8a25a"/>
-        </g>
-        <ellipse cx="70" cy="72" rx="34" ry="24" fill="#e8a25a"/>
-        <ellipse cx="62" cy="80" rx="20" ry="14" fill="#fff4dd"/>
-        <circle cx="46" cy="46" r="24" fill="#e8a25a"/>
-        <path d="M28 30 L24 10 L42 22 Z" fill="#e8a25a"/>
-        <path d="M64 30 L68 10 L50 22 Z" fill="#e8a25a"/>
-        <ellipse cx="46" cy="54" rx="13" ry="11" fill="#fff4dd"/>
-        <path d="M33 42 Q38 46 43 42" stroke="#3a2a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M49 42 Q54 46 59 42" stroke="#3a2a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <ellipse cx="46" cy="50" rx="3.4" ry="2.6" fill="#3a2a1a"/>
-        <path d="M42 59 Q46 62 50 59" stroke="#3a2a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      </svg>
+      <img class="shiba-img" src="assets/shiba-small.png" alt="柴犬：谢谢你给它定了眼睛">
     </div>
     <p style="text-align:center;font-size:13.5px;color:rgba(201,195,180,.65);letter-spacing:.2em;">—— 它说，谢谢你给它定了眼睛 ——</p>
   </section>
