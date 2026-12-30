@@ -11,7 +11,8 @@
 | AI热点 | 通过 rss2json 实时抓取量子位 / Solidot / 少数派的 RSS，失败时展示兜底资讯入口 |
 | 项目 | GitHub 仓库卡片，数据在 `script.js` 的 `repositories` 数组中维护（已同步最新仓库，新增 sparrowork、PKH） |
 | 茶歇 | 双视图：`治愈台词`（吉卜力 + 罗小黑台词，可换一句）/ `AI与打工人`（随笔漫谈） |
-| 年终总结 | 2026 年度回顾：数据、大事记、成长与愿望 |
+| 年终总结 | 2026 年度回顾：数据、大事记、成长与愿望，附「WorkBuddy 记忆」入口卡片 |
+| WorkBuddy 记忆 | 独立页面 `memory.html`：一封《写给 redpig 的 2026 年的信》，含星空、萤火虫收星座、点亮四分支等互动效果 |
 | 关于 | 个人介绍 |
 
 ## 本地预览
@@ -41,6 +42,10 @@ python3 -m http.server 8080
 ### 年终总结
 
 编辑 `script.js` 的 `yearReview` 对象：`year`、`headline`、`stats`、`highlights`、`growth`、`wish`。
+
+### WorkBuddy 记忆
+
+`memory.html` 是独立页面（地址为 `https://redpig315.github.io/memory.html`），完整保留来信的星空画布、拆信动画、萤火虫收星座与四分支互动，只替换了称呼和顶部返回导航。修改信件内容直接编辑该文件；改称呼搜索 `redpig` 即可。
 
 ### AI 热点信息源
 
